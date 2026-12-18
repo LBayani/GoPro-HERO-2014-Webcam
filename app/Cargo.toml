@@ -1,0 +1,21 @@
+[package]
+name = "gopro_webcam"
+version = "0.3.0"
+edition = "2021"
+description = "GoPro HERO (2014) UVC webcam: preview, camera controls, bit-exact MJPEG recording, OBS virtual camera"
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+png = "0.18"
+zune-jpeg = "0.5"
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Memory", "Win32_Security", "Win32_System_SystemInformation", "Win32_System_Com", "Win32_System_Variant", "Win32_System_Ole", "Win32_Storage_FileSystem"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(check_windows)'] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+[target.'cfg(windows)'.dependencies]
+rfd = "0.18"

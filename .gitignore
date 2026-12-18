@@ -1,0 +1,36 @@
+# Proprietary firmware, personal camera dumps, recordings, and virtual environments
+backup/
+analysis/
+Flash/
+_to_delete/
+.venv/
+snapshots/
+recordings/
+
+# Rust build artifacts and local user state
+app/target/
+app/settings.ini
+app/gopro_webcam.log
+
+# Binary dumps, media captures, images, and runtime logs
+*.bin
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.jpg
+*.jpeg
+*.png
+*.log
+
+# Local session research notes and logs
+LOG.md
+FEASIBILITY.md
+FIRMWARE_ANALYSIS.md
+SUMMARY.md
+
+# Keep only curated camera scripts and the reproducible bridge generator
+scripts/*
+!scripts/camera/
+!scripts/camera/**
+!scripts/build_xu_bridge.py
