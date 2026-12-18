@@ -103,6 +103,8 @@ Turn a **GoPro HERO (2014, entry-level `CHDHA-301`, codename `Bolinas`, firmware
    If you unplug the USB cable and plug it back into an already powered-on camera, the video stream will not resume. To recover, unplug the USB cable, power-cycle (reboot) the camera, wait **~8 seconds**, and only then plug the USB cable back in.
 3. **Color / ProcAmp controls do not work:**  
    Adjusting color settings (saturation, contrast, brightness, hue, sharpness, etc., as well as manual white balance) does not work — standard UVC Processing Unit controls are not wired to the ISP in this firmware mode, and the experimental manual WB controls have minimal effect.
+4. **No audio over USB:**  
+   Although the camera has a built-in microphone, it does not capture or transmit audio over USB (the USB mode exposes video-only UVC with no USB Audio / UAC interface). Use a separate microphone for audio.
 
 ---
 
