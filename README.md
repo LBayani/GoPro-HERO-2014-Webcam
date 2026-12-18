@@ -43,6 +43,12 @@ Turn a **GoPro HERO (2014, entry-level `CHDHA-301`, codename `Bolinas`, firmware
 │       │   └── gpw_override.ash           # Safe 848x480 fallback script
 │       └── uninstall/
 │           └── gpw_override.ash           # Factory restore script (removes a:\autoexec.ash)
+├── firmware/
+│   ├── SHA256SUMS.txt                     # SHA-256 checksums for the stock firmware package
+│   └── UPDATE/                            # Unmodified stock GoPro HD3.20.01.09 firmware package
+│       ├── HD3.20-firmware.bin
+│       ├── update.20.txt
+│       └── Version.txt
 └── app/                                   # Rust GUI application (egui/eframe + Windows DirectShow COM + OBS VCam)
 ```
 
@@ -89,6 +95,17 @@ Turn a **GoPro HERO (2014, entry-level `CHDHA-301`, codename `Bolinas`, firmware
 
 ---
 
+## Known Issues
+
+1. **Possible auto-shutdown in HD modes (`1080p` / `720p`) due to suspected overheating:**  
+   During extended streaming in HD formats (`1920×1080` or `1280×720`), the camera may power itself off automatically, presumably due to overheating. For long sessions, switch down to `848×480` or provide extra airflow/cooling.
+2. **USB cable hot-replug does not restore streaming:**  
+   If you unplug the USB cable and plug it back into an already powered-on camera, the video stream will not resume. To recover, unplug the USB cable, power-cycle (reboot) the camera, wait **~8 seconds**, and only then plug the USB cable back in.
+3. **Color / ProcAmp controls do not work:**  
+   Adjusting color settings (saturation, contrast, brightness, hue, sharpness, etc., as well as manual white balance) does not work — standard UVC Processing Unit controls are not wired to the ISP in this firmware mode, and the experimental manual WB controls have minimal effect.
+
+---
+
 ## Updating, Fallback & Factory Uninstall
 
 Because line 1 of `a:\autoexec.ash` executes `cp d:\gpw_override.ash a:\autoexec.ash`:
@@ -98,6 +115,20 @@ Because line 1 of `a:\autoexec.ash` executes `cp d:\gpw_override.ash a:\autoexec
    - **Fallback 848×480:** [`scripts/camera/fallback_848x480/gpw_override.ash`](scripts/camera/fallback_848x480/gpw_override.ash)
    - **Uninstall (restore factory MTP mode):** [`scripts/camera/uninstall/gpw_override.ash`](scripts/camera/uninstall/gpw_override.ash)
 2. Insert the card into the camera, power on once for **~10 seconds**, power off, and **remove `gpw_override.ash` (or remove the card)** before the next boot.
+
+---
+
+## Stock Firmware (`HD3.20.01.09`)
+
+The [`firmware/UPDATE/`](firmware/UPDATE/) directory contains the unmodified official GoPro HERO (2014) `HD3.20.01.09` update/recovery package (`HD3.20-firmware.bin`, `update.20.txt`, `Version.txt`), with SHA-256 checksums listed in [`firmware/SHA256SUMS.txt`](firmware/SHA256SUMS.txt):
+
+- `UPDATE/HD3.20-firmware.bin` SHA-256: `1ca3af1a2d12583975caf8fd231610445be022337310a99604abf1b5908bb21e`
+
+To install `HD3.20.01.09` (if your camera is on an older firmware) or perform a clean stock firmware recovery:
+
+1. Copy the entire `UPDATE` folder from `firmware/UPDATE/` to the **root directory** of a FAT32 microSD card.
+2. Ensure the battery is well charged (do **not** remove power during flashing).
+3. Insert the microSD card into the powered-off camera, turn it on, and wait until the update finishes and the camera restarts.
 
 ---
 
@@ -117,4 +148,4 @@ Because line 1 of `a:\autoexec.ash` executes `cp d:\gpw_override.ash a:\autoexec
 
 ## Disclaimer & License
 
-Use at your own risk. Although NAND firmware is never written by these scripts, test carefully and keep a microSD card handy for one-boot recovery/uninstall. Released under the [MIT License](LICENSE).
+Use at your own risk. Although NAND firmware is never written by these scripts, test carefully and keep a microSD card handy for one-boot recovery/uninstall. Code, scripts, and documentation in this repository are released under the [MIT License](LICENSE); the unmodified stock GoPro firmware files in [`firmware/UPDATE/`](firmware/UPDATE/) remain the property of GoPro, Inc. and are provided solely for compatibility and recovery purposes.

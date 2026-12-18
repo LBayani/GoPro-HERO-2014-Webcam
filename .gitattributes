@@ -6,3 +6,6 @@
 *.lock text eol=lf
 *.md text eol=lf
 *.bat text eol=crlf
+*.bin binary
+firmware/UPDATE/* binary
+firmware/SHA256SUMS.txt text eol=lf

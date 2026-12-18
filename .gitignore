@@ -34,3 +34,7 @@ scripts/*
 !scripts/camera/
 !scripts/camera/**
 !scripts/build_xu_bridge.py
+
+# Keep unmodified stock GoPro recovery firmware
+!firmware/
+!firmware/**
